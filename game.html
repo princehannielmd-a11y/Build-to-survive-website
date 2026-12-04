@@ -1,1 +1,31 @@
+!DOCTYPE html>
+<html>
+<body style="font-family: Arial; text-align: center; background: aquamarine;">
+  <h1 style="color: darkgreen;">Build to Survive</h1>
+  <h2 id="stats" style="color: navy;">HP: 100 | Wood: 0 | Wall: 0</h2>
+  <p id="msg" style="color: purple; font-weight: bold;">Build Wall to Level 5 to win!</p>
+  <button onclick="chop()" style="background: orange; color: white; padding: 10px;">Chop Wood (+10)</button>
+  <button onclick="build()" style="background: blue; color: white; padding: 10px;">Build Wall (20 Wood)</button>
+  <script>
+    let p = { hp: 100, wood: 0, wall: 0 };
+    function update(text, color) {
+      document.getElementById("stats").innerHTML = `HP: ${p.hp} | Wood: ${p.wood} | Wall: ${p.wall}`;
+      document.getElementById("msg").innerHTML = text;
+      document.getElementById("msg").style.color = color;
+      if (p.hp <= 0) alert("Game Over!");
+      if (p.wall >= 5) alert("You Won!");
+    }
+    function chop() { p.wood += 10; update("Chopped wood!", "darkorange"); }
 
+    function build() {
+      if (p.wood >= 20) { p.wood -= 20; p.wall += 1; update("Wall upgraded!", "green"); }
+      else update("Need 20 wood!", "red");
+    }
+    setInterval(() => {
+      let dmg = 15 - p.wall * 3;
+      p.hp -= dmg;
+      update(`Monster attacked for ${dmg}!`, "red");
+    }, 3000);
+  </script>
+</body>
+</html>
