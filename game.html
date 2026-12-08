@@ -1,11 +1,73 @@
 !DOCTYPE html>
 <html>
-<body style="font-family: Arial; text-align: center; background: aquamarine;">
-  <h1 style="color: darkgreen;">Build to Survive</h1>
-  <h2 id="stats" style="color: navy;">HP: 100 | Wood: 0 | Wall: 0</h2>
-  <p id="msg" style="color: purple; font-weight: bold;">Build Wall to Level 5 to win!</p>
+  <head>
+  <title>bild to Survive</title>
+    <style>
+      .box{
+        width:50%;
+        margin:auto;
+        background:white;
+        border: 5px;
+         border-radius: 20px;
+        padding:20px;
+      }
+      h1{
+        font-size:35px;
+        color:darkgreen;
+      }
+      h2{
+        font-size:25px;
+        color:black;
+      }
+      p{
+        font-size: 15px;
+        font-weight:bold ;
+      }
+      button{
+        font-size: 24px;
+        padding:15px;
+        margin:10px;
+        border-radius:10px;
+        color:white;
+        boder:none;
+      }
+      .stage{
+        margin-top:20px;
+        font-size: 60px;
+      }
+      .tree{
+        display:inline-block;
+        animation:sway 2s infinte alternate;
+      }
+      .monster{
+        display:inline-block;
+        animation:jump 1s infinite alternate;
+      }
+      .axe{
+        display: inline-block;
+        animation:chopmove 0.8s infinite alternate;
+      }
+      @keyframes sway{from{transform: tranlatex(-20px);}to {transform:translanslatex(20px);}}
+           @keyframes jump {from {transform: translateY(0px);}to {tranform: translateY}(-25px);}}
+      @keyframes chopmove {from {transform: rotate(-20deg);}to {transform: rotate(-20deg);}}
+    </style>
+  </head>
+<body>
+  <div class="box"></div>
+  <h1>Build to Survive</h1>
+  <h2 id="stats">HP: 100 | Wood: 0 | Wall: 0</h2>
+  <p id="msg">Build Wall to Level 5 to win!</p>
+  <p id="counts">Tree cut:0-walls Built:0</p>
   <button onclick="chop()" style="background: orange; color: white; padding: 10px;">Chop Wood (+10)</button>
   <button onclick="build()" style="background: blue; color: white; padding: 10px;">Build Wall (20 Wood)</button>
+  <button id="restartBtn" onclick="restart()" style="background: green; display:none;">play again</button>
+</div>
+  <div class="stage">
+ <span class ="tree" >🌳</span> 
+    <span class="axe">🪓</span>
+    <span></span>
+    <span class="monster">👹</span>
+  </div>
   <script>
     let p = { hp: 100, wood: 0, wall: 0 };
     function update(text, color) {
@@ -16,7 +78,6 @@
       if (p.wall >= 5) alert("You Won!");
     }
     function chop() { p.wood += 10; update("Chopped wood!", "darkorange"); }
-
     function build() {
       if (p.wood >= 20) { p.wood -= 20; p.wall += 1; update("Wall upgraded!", "green"); }
       else update("Need 20 wood!", "red");
