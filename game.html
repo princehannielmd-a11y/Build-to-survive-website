@@ -1,92 +1,148 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html>
-  <head>
-  <title>bild to Survive</title>
-    <style>
-      .box{
-        width:50%;
-        margin:auto;
-        background:white;
-        border: 5px;
-         border-radius: 20px;
-        padding:20px;
-      }
-      h1{
-        font-size:35px;
-        color:darkgreen;
-      }
-      h2{
-        font-size:25px;
-        color:black;
-      }
-      p{
-        font-size: 15px;
-        font-weight:bold ;
-      }
-      button{
-        font-size: 24px;
-        padding:15px;
-        margin:10px;
-        border-radius:10px;
-        color:white;
-        boder:none;
-      }
-      .stage{
-        margin-top:20px;
-        font-size: 60px;
-      }
-      .tree{
-        display:inline-block;
-        animation:sway 2s infinte alternate;
-      }
-      .monster{
-        display:inline-block;
-        animation:jump 1s infinite alternate;
-      }
-      .axe{
-        display: inline-block;
-        animation:chopmove 0.8s infinite alternate;
-      }
-      @keyframes sway{from{transform: tranlatex(-20px);}to {transform:translanslatex(20px);}}
-           @keyframes jump {from {transform: translateY(0px);}to {tranform: translateY}(-25px);}}
-      @keyframes chopmove {from {transform: rotate(-20deg);}to {transform: rotate(-20deg);}}
-    </style>
-  </head>
+<head>
+<title>Build to Survive</title>
+<style>
+  body{
+    background: #c8e6c9;
+    font-family: Arial;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+  }
+  .box{
+    width: 90%;
+    max-width: 550px;
+    margin: auto;
+    background: white;
+    border: 5px solid darkgreen;
+    border-radius: 20px;
+    padding: 20px;
+  }
+  h1{
+    font-size: 35px;
+    color: darkgreen;
+  }
+  h2{
+    font-size: 25px;
+    color: black;
+  }
+  p{
+    font-size: 15px;
+    font-weight: bold;
+  }
+  button{
+    font-size: 20px;
+    padding: 12px;
+    margin: 10px;
+    border-radius: 10px;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  .stage{
+    margin-top: 20px;
+    font-size: 60px;
+    background: white;
+    border-radius: 20px;
+    padding: 10px;
+    max-width: 550px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .tree{
+    display: inline-block;
+    animation: sway 2s infinite alternate;
+  }
+  .monster{
+    display: inline-block;
+    animation: jump 1s infinite alternate;
+  }
+  .axe{
+    display: inline-block;
+    animation: chopmove 0.8s infinite alternate;
+  }
+  @keyframes sway{ from{ transform: translateX(-20px);} to{ transform: translateX(20px);} }
+  @keyframes jump{ from{ transform: translateY(0px);} to{ transform: translateY(-25px);} }
+  @keyframes chopmove{ from{ transform: rotate(-20deg);} to{ transform: rotate(20deg);} }
+</style>
+</head>
 <body>
-  <div class="box"></div>
+
+  <div class="box">
   <h1>Build to Survive</h1>
   <h2 id="stats">HP: 100 | Wood: 0 | Wall: 0</h2>
   <p id="msg">Build Wall to Level 5 to win!</p>
-  <p id="counts">Tree cut:0-walls Built:0</p>
-  <button onclick="chop()" style="background: orange; color: white; padding: 10px;">Chop Wood (+10)</button>
-  <button onclick="build()" style="background: blue; color: white; padding: 10px;">Build Wall (20 Wood)</button>
+  <p id="counts">Tree cut: 0 - walls Built: 0</p>
+  <button onclick="chop()" style="background: orange;">Chop Wood (+10)</button>
+  <button onclick="build()" style="background: blue;">Build Wall (20 Wood)</button>
+  <br>
   <button id="restartBtn" onclick="restart()" style="background: green; display:none;">play again</button>
-</div>
-  <div class="stage">
- <span class ="tree" >🌳</span> 
-    <span class="axe">🪓</span>
-    <span></span>
-    <span class="monster">👹</span>
   </div>
-  <script>
-    let p = { hp: 100, wood: 0, wall: 0 };
-    function update(text, color) {
-      document.getElementById("stats").innerHTML = `HP: ${p.hp} | Wood: ${p.wood} | Wall: ${p.wall}`;
-      document.getElementById("msg").innerHTML = text;
-      document.getElementById("msg").style.color = color;
-      if (p.hp <= 0) alert("Game Over!");
-      if (p.wall >= 5) alert("You Won!");
+
+  <div class="stage">
+    <span class="tree">🌳</span>
+    <span class="axe">🪓</span>
+    <span class="monster">👹</span>
+    <span class="wall">🧱</span>
+  </div>
+
+<script>
+  let p = { hp: 100, wood: 0, wall: 0 };
+  let treesCut = 0;
+  let gameTimer;
+  let gameOver = false;
+
+  function update(text, color) {
+    document.getElementById("stats").innerHTML = `HP: ${p.hp} | Wood: ${p.wood} | Wall: ${p.wall}`;
+    document.getElementById("msg").innerHTML = text;
+    document.getElementById("msg").style.color = color;
+    document.getElementById("counts").innerHTML = `Tree cut: ${treesCut} - walls Built: ${p.wall}`;
+
+    if (p.hp <= 0 && !gameOver) {
+      gameOver = true;
+      clearInterval(gameTimer);
+      alert("Game Over!");
+      document.getElementById("restartBtn").style.display = "inline-block";
     }
-    function chop() { p.wood += 10; update("Chopped wood!", "darkorange"); }
-    function build() {
-      if (p.wood >= 20) { p.wood -= 20; p.wall += 1; update("Wall upgraded!", "green"); }
-      else update("Need 20 wood!", "red");
+    if (p.wall >= 5 && !gameOver) {
+      gameOver = true;
+      clearInterval(gameTimer);
+      alert("You Won!");
+      document.getElementById("restartBtn").style.display = "inline-block";
     }
-    setInterval(() => {
+  }
+
+  function chop() {
+    if (gameOver) return;
+    p.wood += 10;
+    treesCut += 1;
+    update("Chopped wood!", "darkorange");
+  }
+
+  function build() {
+    if (gameOver) return;
+    if (p.wood >= 20) { p.wood -= 20; p.wall += 1; update("Wall upgraded!", "green"); }
+    else update("Need 20 wood!", "red");
+  }
+
+  function restart() {
+    p = { hp: 100, wood: 0, wall: 0 };
+    treesCut = 0;
+    gameOver = false;
+    document.getElementById("restartBtn").style.display = "none";
+    update("Build Wall to Level 5 to win!", "black");
+    startMonster();
+  }
+  function startMonster() {
+    gameTimer = setInterval(() => {
       let dmg = 15 - p.wall * 3;
+      if (dmg < 0) dmg = 0;
       p.hp -= dmg;
       update(`Monster attacked for ${dmg}!`, "red");
     }, 3000);
-  </script>
+  }
+  startMonster();
+</script>
 </body>
 </html>
